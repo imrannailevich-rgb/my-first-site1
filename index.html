@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Зона — Видео</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="emblem" id="emblem">☢</div>
+      <div class="title">Зона — Видео</div>
+    </div>
+
+    <button id="menuBtn" class="menu-btn" aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">☰</button>
+  </header>
+
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="shimmer">Добро пожаловать в Зону</h1>
+      <p>Атмосферный видеоархив — интерфейс в стиле S.T.A.L.K.E.R.2.</p>
+    </section>
+
+    <section id="videos" class="cards">
+      <article class="card">
+        <div class="card-head">Видео 1</div>
+        <p class="card-desc">Короткая запись рейда — фрагменты и заметки.</p>
+        <a href="video1.html" class="btn ghost">Видео 1</a>
+      </article>
+
+      <article class="card">
+        <div class="card-head">Видео 2</div>
+        <p class="card-desc">Наблюдение за аномалией — аудио, субтитры.</p>
+        <a href="video2.html" class="btn ghost">Видео 2</a>
+      </article>
+    </section>
+    
+    <section class="youtube-preview" aria-label="YouTube preview">
+      <h2 style="text-align:center;margin-top:22px;color:var(--accent);">Трейлер</h2>
+      <div class="youtube-wrap">
+        <a class="yt-link" href="https://youtu.be/PKO4PL8Xzik?si=JYzCR3hhQoywKdes" target="_blank" rel="noopener noreferrer">
+          <div class="yt-thumb" role="img" aria-label="YouTube preview">
+            <img src="https://img.youtube.com/vi/PKO4PL8Xzik/hqdefault.jpg" alt="Трейлер">
+            <span class="yt-play">▶</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© Зона — демо.</div>
+  </footer>
+
+  <script>
+    // Меню: открытие/закрытие, клавиши (ESC, стрелки)
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mainMenu');
+    if (menu && menuBtn) {
+      const focusable = () => Array.from(menu.querySelectorAll('.menu-item'));
+      function openMenu() {
+        menu.classList.add('open');
+        menu.setAttribute('aria-hidden','false');
+        menuBtn.setAttribute('aria-expanded','true');
+        const inner = menu.querySelector('.menu-inner');
+        if (inner) inner.focus();
+        focusable()[0]?.focus();
+      }
+      function closeMenu() {
+        menu.classList.remove('open');
+        menu.setAttribute('aria-hidden','true');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.focus();
+      }
+      menuBtn.addEventListener('click', ()=> {
+        menu.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!menu.classList.contains('open')) return;
+        const items = focusable();
+        const idx = items.indexOf(document.activeElement);
+        if (e.key === 'Escape') closeMenu();
+        if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx+1)%items.length]?.focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx-1+items.length)%items.length]?.focus(); }
+      });
+    }
+
+    // ripple for .btn
+    document.querySelectorAll('.btn, .menu-item').forEach(el => {
+      el.addEventListener('click', function (e) {
+        const rect = this.getBoundingClientRect();
+        const circle = document.createElement('span');
+        circle.className = 'ripple';
+        const size = Math.max(rect.width, rect.height) * 1.6;
+        circle.style.width = circle.style.height = size + 'px';
+        circle.style.left = (e.clientX - rect.left - size/2) + 'px';
+        circle.style.top = (e.clientY - rect.top - size/2) + 'px';
+        this.appendChild(circle);
+        setTimeout(()=>circle.remove(),700);
+      });
+    });
+  </script>
+</body>
+</html>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+ 
+
+
+
+</html>
